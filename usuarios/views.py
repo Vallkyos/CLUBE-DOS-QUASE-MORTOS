@@ -14,6 +14,6 @@ def login(request):
         user = authenticate(request, username=email, password=senha)
         if user is not None:
             login_django(request, user)
-            return HttpResponse('Login autenticado com sucesso.')
+            return HttpResponse('Login autenticado com sucesso!')
         else:
-            return HttpResponse('e-mail ou senha inválidos.')
+            return HttpResponse('e-mail ou senha inválidos!')
