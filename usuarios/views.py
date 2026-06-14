@@ -6,6 +6,7 @@ from django.http.response import HttpResponse
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate
 from django.contrib.auth import login as login_django
+from django.contrib import messages 
 
 def login(request):
     if request.method == 'GET':
@@ -47,6 +48,8 @@ def cadastro(request):
     )
 
     user.save()
+
+    messages.success(request, 'Usuário cadastrado com sucesso!')
 
     return redirect('/usuarios/login/')
 
