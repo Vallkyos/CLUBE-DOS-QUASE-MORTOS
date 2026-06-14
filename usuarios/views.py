@@ -1,3 +1,5 @@
+from urllib import request
+
 from django.shortcuts import render
 from django.http.response import HttpResponse
 
@@ -11,12 +13,17 @@ def login(request):
     if request.method == 'POST':
         email = request.POST['email']
         senha = request.POST['senha']
+
         user = authenticate(request, username=email, password=senha)
-        if user is not None:
+        if user:
             login_django(request, user)
-            return HttpResponse('Login autenticado com sucesso!')
-        else:
-            return HttpResponse('e-mail ou senha inválidos!')
+            return render(request, 'usuarios/home.html')
+
+        return render(
+            request,
+            'usuarios/login.html',
+            {'erro': 'E-mail ou senha inválidos!'}
+        )
 
 def cadastro(request):
     if request.method == 'GET':

@@ -17,6 +17,14 @@
             <h5 class="card-title text-center mb-5 fw-light fs-5">Login</h5>
             <form action="/usuarios/login/" method="POST">
               {% csrf_token %}
+
+                 {% if erro %}
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                  {{ erro }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                  {% endif %}
+
               <div class="form-floating mb-3">
                 <input type="email" class="form-control" id="floatingInput" name="email" placeholder="name@example.com">
                 <label for="floatingInput">E-mail</label>
@@ -33,6 +41,16 @@
               </div>
               <div class="d-grid">
                 <button class="btn btn-primary btn-login text-uppercase fw-bold" type="submit">Login</button>
+              </div>
+
+              <hr>
+
+              <div class="text-center mt-3">
+                <p>Ainda não possui uma conta?</p>
+
+                <a href="/usuarios/cadastro/" class="btn btn-outline-success">
+                  Fazer Cadastro
+                </a>
               </div>
             </form>
           </div>
