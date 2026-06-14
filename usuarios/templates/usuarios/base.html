@@ -56,7 +56,7 @@
         }
 
         /* ========================================================
-           CÓDIGO IDENTICO À IMAGEM 2 (DESIGN PREMIUM)
+           CÓDIGO DO DESIGN DOS CARDS
            ======================================================== */
         
         .card-custom {
@@ -69,11 +69,11 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            position: relative; /* Necessário para a curva vermelha do canto */
-            overflow: hidden; /* Corta a curva para não vazar do card */
+            position: relative; 
+            overflow: hidden; 
         }
 
-        /* Elemento que desenha a curva vermelha no canto inferior direito */
+        /* Base para a curva no canto inferior direito */
         .card-custom::after {
             content: "";
             position: absolute;
@@ -81,12 +81,16 @@
             right: -40px;
             width: 120px;
             height: 120px;
-            background-color: #be0e13;
             border-radius: 50% 0 0 0;
             transform: scaleX(1.3);
             z-index: 1;
             pointer-events: none;
         }
+
+        /* Ajuste de cores das curvas de cada card conforme a imagem */
+        .card-vermelho::after { background-color: #be0e13; }
+        .card-azul::after { background-color: #0057b8; }
+        .card-verde::after { background-color: #009739; }
 
         .card-header-custom {
             display: flex;
@@ -95,9 +99,8 @@
             margin-bottom: 22px;
         }
 
-        /* Círculo do ícone idêntico */
+        /* Círculo do ícone */
         .icon-circle {
-            background-color: #be0e13;
             color: white;
             width: 65px;
             height: 65px;
@@ -107,10 +110,9 @@
             justify-content: center;
             font-size: 24px;
             flex-shrink: 0;
-            box-shadow: 0 4px 10px rgba(190, 14, 19, 0.2);
         }
 
-        /* AJUSTE PARA O NOVO ÍCONE: Escudo sobreposto com o X */
+        /* Container para sobrepor o X no Escudo */
         .shield-container {
             position: relative;
             display: inline-flex;
@@ -121,22 +123,21 @@
         }
 
         .shield-base {
-            font-size: 32px; /* Tamanho do escudo */
+            font-size: 32px;
         }
 
         .x-overlay {
             position: absolute;
-            font-size: 16px; /* Tamanho do X interno */
-            color: #be0e13;  /* Cor vermelha para cortar o escudo branco */
+            font-size: 16px;
+            color: #be0e13;  
             font-weight: 900;
-            top: 53%; /* Leve ajuste para centralizar na parte gordinha do escudo */
+            top: 53%; 
             left: 50%;
             transform: translate(-50%, -50%);
         }
 
-        /* Título do Card */
+        /* Títulos dos Cards */
         .card-title-custom {
-            color: #be0e13;
             font-size: 26px;
             font-weight: 700;
             margin: 0;
@@ -144,16 +145,16 @@
             letter-spacing: -0.5px;
         }
 
-        /* Texto descritivo em Azul Escuro / Grafite */
+        /* TEXTO EM NEGRITO - Conforme solicitado */
         .card-text-custom {
             color: #1a2b49;
             font-size: 16px;
             line-height: 1.5;
             margin-bottom: 20px;
-            font-weight: 400;
+            font-weight: 700; /* Modificado para Negrito */
         }
 
-        /* Divisor sutil acima da lista */
+        /* Divisor sutil */
         .card-divider {
             border-top: 1px solid #eaedf2;
             margin-bottom: 20px;
@@ -166,6 +167,7 @@
             margin-bottom: 30px;
         }
 
+        /* LISTA EM NEGRITO - Conforme solicitado */
         .card-list li {
             display: flex;
             align-items: center;
@@ -173,21 +175,18 @@
             margin-bottom: 14px;
             color: #334155;
             font-size: 15px;
-            font-weight: 500;
+            font-weight: 700; /* Modificado para Negrito */
         }
 
-        /* Ícones vermelhos da lista */
         .card-list li i {
-            color: #be0e13;
             font-size: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        /* Botão Vermelho Oval com Seta */
+        /* Botão Oval com Seta */
         .btn-danger-custom {
-            background-color: #be0e13 !important;
             border: none !important;
             color: white !important;
             padding: 12px 28px !important;
@@ -201,12 +200,12 @@
             transition: all 0.2s ease;
             width: fit-content;
             position: relative;
-            z-index: 2; /* Fica acima da curva vermelha */
+            z-index: 2; 
         }
 
         .btn-danger-custom:hover {
-            background-color: #990a0e !important;
             transform: translateY(-2px);
+            opacity: 0.9;
         }
     </style>
 
@@ -244,16 +243,16 @@
         <div class="row justify-content-between">
 
             <div class="col-md-4 mb-4">
-                <div class="card-custom">
+                <div class="card-custom card-vermelho">
                     <div>
                         <div class="card-header-custom">
-                            <div class="icon-circle">
+                            <div class="icon-circle" style="background-color: #be0e13; box-shadow: 0 4px 10px rgba(190, 14, 19, 0.2);">
                                 <div class="shield-container">
                                     <i class="bi bi-shield-fill shield-base"></i>
                                     <i class="bi bi-x-lg x-overlay"></i>
                                 </div>
                             </div>
-                            <h2 class="card-title-custom">Cadastrar Seleções<br>de Fora</h2>
+                            <h2 class="card-title-custom" style="color: #be0e13;">Cadastrar Seleções<br>de Fora</h2>
                         </div>
 
                         <p class="card-text-custom">
@@ -263,20 +262,20 @@
                         <div class="card-divider"></div>
 
                         <ul class="card-list">
-                            <li><i class="bi bi-shield-lock-fill"></i> Nome da seleção</li>
-                            <li><i class="bi bi-people-fill"></i> Confederação</li>
-                            <li><i class="bi bi-arrow-down-circle-fill"></i> Motivo da não classificação</li>
+                            <li><i class="bi bi-shield-lock-fill" style="color: #be0e13;"></i> Nome da seleção</li>
+                            <li><i class="bi bi-people-fill" style="color: #be0e13;"></i> Confederação</li>
+                            <li><i class="bi bi-arrow-down-circle-fill" style="color: #be0e13;"></i> Motivo da não classificação</li>
                         </ul>
                     </div>
 
-                    <a href="#" class="btn btn-danger-custom">
+                    <a href="#" class="btn btn-danger-custom" style="background-color: #be0e13 !important;">
                         Clique aqui <i class="bi bi-arrow-right"></i>
                     </a>
                 </div>
             </div>
 
             <div class="col-md-4 mb-4">
-                <div class="card-custom">
+                <div class="card-custom card-azul">
                     <div>
                         <div class="card-header-custom">
                             <div class="icon-circle" style="background-color: #0057b8; box-shadow: 0 4px 10px rgba(0,87,184,0.2);">
@@ -296,7 +295,7 @@
             </div>
 
             <div class="col-md-4 mb-4">
-                <div class="card-custom">
+                <div class="card-custom card-verde">
                     <div>
                         <div class="card-header-custom">
                             <div class="icon-circle" style="background-color: #009739; box-shadow: 0 4px 10px rgba(0,151,57,0.2);">
