@@ -1,12 +1,11 @@
-from urllib import request
-
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.http.response import HttpResponse
-
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate
 from django.contrib.auth import login as login_django
-from django.contrib import messages 
+from django.contrib import messages
+
+from .models import Selecao
 
 def login(request):
     if request.method == 'GET':
@@ -59,3 +58,46 @@ def lancarNotas(request):
 
 def home(request):
     return render(request, 'usuarios/home.html')
+
+def lancarSelecao(request):
+    if request.method == 'POST':
+        nome_selecao = request.POST.get('nome_selecao')
+        confederacao = request.POST.get('confederacao')
+        motivo_nao_ida = request.POST.get('motivo_nao_ida')
+
+        selecao = Selecao(
+            nome_selecao=nome_selecao,
+            confederacao=confederacao,
+            motivo_nao_ida=motivo_nao_ida
+        )
+        selecao.save()
+
+        messages.success(request, 'Seleção registrada com sucesso!')
+        return redirect('/usuarios/lancarNotas/') 
+
+    return render(request, 'usuarios/lancarNotas.html')
+
+def selecoes(request):
+    selecoes_sofa = Selecao.objects.all()
+
+    return render(
+        request,
+        'usuarios/selecoes.html',
+        {'selecoes_sofa': selecoes_sofa}
+    )
+
+def excluirSelecao(request, id):
+    selecao = get_object_or_404(Selecao, id=id)
+    selecao.delete()
+    
+    messages.success(request, 'Seleção removida com sucesso!')
+    return redirect('/usuarios/selecoes/#sofa')
+
+# Função atualizada com a sua lógica direta de exclusão em massa e foco na âncora do sofá
+def excluirSelecionadas(request):
+    if request.method == 'POST':
+        ids = request.POST.getlist('selecoes')
+
+        if ids:
+            Selecao.objects.filter(id__in=ids).delete()
+    return redirect('/usuarios/selecoes/#sofa')

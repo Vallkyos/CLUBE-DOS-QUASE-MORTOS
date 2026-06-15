@@ -5,5 +5,11 @@ urlpatterns = [
     path('login/', views.login, name='login'),
     path('cadastro/', views.cadastro, name='cadastro'),
     path('home/', views.home, name='home'),
-    path('lancarNotas/', views.lancarNotas, name='lancarNotas'),
+    path('lancarNotas/', views.lancarSelecao, name='lancarNotas'),
+    path('selecoes/', views.selecoes, name='selecoes'),
+   path(
+    'excluirSelecionadas/',
+    views.excluirSelecionadas,
+    name='excluirSelecionadas'
+),
 ]

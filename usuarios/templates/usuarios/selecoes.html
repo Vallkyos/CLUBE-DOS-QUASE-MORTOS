@@ -1,0 +1,287 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Seleções Copa 2026</title>
+
+<style>
+body{
+    background:#f4f4f4;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.lista{
+    width:650px;
+    margin:50px auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 15px rgba(0,0,0,0.15);
+}
+
+/* Container do título com alinhamento flexível */
+.titulo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 0;       /* Remove qualquer margem superior residual */
+    margin-bottom: 20px; /* Mantém o padrão solicitado anteriormente */
+}
+
+.titulo h1 {
+    color:#0057b8;
+    margin: 0;
+    font-size: 32px;
+}
+
+/* Ícone do título com dimensões idênticas para a Taça e para o Sofá */
+.icone-titulo {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+ul{
+    list-style:none;
+    padding:0;
+}
+
+li{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:15px;
+    font-size:22px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Remove a linha divisória do último item da lista */
+li:last-child {
+    border-bottom: none;
+}
+
+/* Modificador para a lista do sofá aceitar quebra de linha com o <small> */
+.lista-sofa li {
+    display: block;
+}
+
+.lista-sofa small {
+    display: block;
+    font-size: 16px;
+    color: #666;
+    margin-top: 5px;
+    padding-left: 52px; /* Alinhado com o início do texto do nome da seleção */
+}
+
+/* Estilo atualizado: layout do item do sofá */
+.item-sofa{
+    display:flex !important;
+    align-items:center;
+    padding:15px;
+}
+
+/* Estilo atualizado: alinhamento do checkbox com os textos */
+.info-selecao{
+    display:flex;
+    align-items:flex-start;
+    gap:15px;
+}
+
+/* Estilo atualizado: dimensões e alinhamento do checkbox */
+.checkbox-selecao{
+    width:22px;
+    height:22px;
+    cursor:pointer;
+    margin-top:5px;
+}
+
+.btn-excluir{
+    background:#dc3545;
+    color:white;
+    text-decoration:none;
+    padding:8px 15px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:bold;
+    margin-left: auto; /* Garante que o botão unitário fique encostado na direita */
+}
+
+.btn-excluir:hover{
+    background:#bb2d3b;
+}
+
+/* Classe do botão de exclusão em massa */
+.btn-excluir-massa{
+    background:#dc3545;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.btn-excluir-massa:hover{
+    background:#bb2d3b;
+}
+
+.bandeira{
+    width:60px;
+    height:40px;
+    object-fit:contain;
+}
+
+/* Linha divisória com ajuste de margem inferior para equilibrar os blocks */
+hr {
+    border: 0;
+    border-top: 2px dashed #ddd;
+    margin: 40px 0 20px 0; /* 40px acima e 20px abaixo para compensar o título seguinte */
+}
+
+.voltar{
+    display:inline-block;
+    background:#0057b8;
+    color:white;
+    text-decoration:none;
+    padding:12px 25px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+/* Classe de alinhamento para o rodapé do formulário/lista */
+.botoes-final{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-top:50px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="lista">
+
+    <div class="titulo">
+        <img src="{% static 'img/taca.png' %}" class="icone-titulo" alt="Taça da Copa">
+        <h1>Seleções da Copa 2026</h1>
+    </div>
+
+    <ul>
+        <li>
+            <img src="{% static 'img/Brasil.png' %}" class="bandeira" alt="Brasil">
+            Brasil
+        </li>
+
+        <li>
+            <img src="{% static 'img/Argentina.png' %}" class="bandeira" alt="Argentina">
+            Argentina
+        </li>
+
+        <li>
+            <img src="{% static 'img/Franca.png' %}" class="bandeira" alt="França">
+            França
+        </li>
+
+        <li>
+            <img src="{% static 'img/Espanha.png' %}" class="bandeira" alt="Espanha">
+            Espanha
+        </li>
+
+         <li>
+            <img src="{% static 'img/Alemanha.png' %}" class="bandeira" alt="Alemanha">
+            Alemanha
+        </li>
+
+         <li>
+            <img src="{% static 'img/Portugal.png' %}" class="bandeira" alt="Portugal">
+            Portugal
+        </li>
+
+        <li>
+            <img src="{% static 'img/Inglaterra.png' %}" class="bandeira" alt="Inglaterra">
+            Inglaterra
+        </li>
+
+        <li>
+            <img src="{% static 'img/Mexico.png' %}" class="bandeira" alt="México">
+            México
+        </li>
+
+        <li>
+            <img src="{% static 'img/EUA.png' %}" class="bandeira" alt="EUA">
+            EUA
+        </li>
+      
+        <li>
+            <img src="{% static 'img/Canada.png' %}" class="bandeira" alt="Canadá">
+            Canadá
+        </li>
+       
+        <li>
+            <img src="{% static 'img/Japao.png' %}" class="bandeira" alt="Japão">
+            Japão
+        </li>
+        
+        <li>
+            <img src="{% static 'img/Holanda.png' %}" class="bandeira" alt="Holanda">
+            Holanda
+        </li>
+    </ul>
+
+    <hr>
+
+    <div id="sofa" class="titulo">
+        <img src="{% static 'img/sofa.png' %}" class="icone-titulo">
+        <h1>Seleções no Sofá</h1>
+    </div>
+
+    <form method="POST" action="{% url 'excluirSelecionadas' %}">
+        {% csrf_token %}
+
+        <ul class="lista-sofa">
+            {% for selecao in selecoes_sofa %}
+            <li class="item-sofa">
+                
+                <div class="info-selecao">
+                    <input
+                        type="checkbox"
+                        name="selecoes"
+                        value="{{ selecao.id }}"
+                        class="checkbox-selecao">
+
+                    <div>
+                        🛋️ <strong>{{ selecao.nome_selecao }}</strong>
+                        <small>
+                            {{ selecao.confederacao }} — {{ selecao.motivo_nao_ida }}
+                        </small>
+                    </div>
+                </div>
+            </li>
+            {% empty %}
+            <li>Nenhuma Seleção Assistindo no Sofá.</li>
+            {% endfor %}
+        </ul>
+
+        <div class="botoes-final">
+            <a href="{% url 'home' %}" class="voltar">
+                Voltar
+            </a>
+
+            {% if selecoes_sofa %}
+            <button
+                type="submit"
+                class="btn-excluir-massa"
+                onclick="return confirm('Deseja excluir as seleções marcadas?')">
+                🗑 Excluir
+            </button>
+            {% endif %}
+        </div>
+    </form>
+
+</div>
+
+</body>
+</html>
