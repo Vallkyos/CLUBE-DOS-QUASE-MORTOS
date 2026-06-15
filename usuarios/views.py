@@ -53,5 +53,13 @@ def cadastro(request):
 
     return redirect('/usuarios/login/')
 
+
+def lancarNotas(request):
+    if request.method == "GET":
+        if request.user.is_authenticated:
+            return render(request, 'usuarios/lancarNotas.html')
+        else:
+            return HttpResponse('Faça o login para acessar!')
+
 def home(request):
     return render(request, 'usuarios/home.html')

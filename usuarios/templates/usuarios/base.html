@@ -56,7 +56,7 @@
         }
 
         /* ========================================================
-           CÓDIGO DO DESIGN DOS CARDS
+           CÓDIGO DO DESIGN DOS CARDS (Azul e Verde)
            ======================================================== */
         
         .card-custom {
@@ -73,7 +73,6 @@
             overflow: hidden; 
         }
 
-        /* Base para a curva no canto inferior direito */
         .card-custom::after {
             content: "";
             position: absolute;
@@ -87,8 +86,6 @@
             pointer-events: none;
         }
 
-        /* Ajuste de cores das curvas de cada card conforme a imagem */
-        .card-vermelho::after { background-color: #be0e13; }
         .card-azul::after { background-color: #0057b8; }
         .card-verde::after { background-color: #009739; }
 
@@ -99,7 +96,6 @@
             margin-bottom: 22px;
         }
 
-        /* Círculo do ícone */
         .icon-circle {
             color: white;
             width: 65px;
@@ -112,31 +108,6 @@
             flex-shrink: 0;
         }
 
-        /* Container para sobrepor o X no Escudo */
-        .shield-container {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            height: 100%;
-        }
-
-        .shield-base {
-            font-size: 32px;
-        }
-
-        .x-overlay {
-            position: absolute;
-            font-size: 16px;
-            color: #be0e13;  
-            font-weight: 900;
-            top: 53%; 
-            left: 50%;
-            transform: translate(-50%, -50%);
-        }
-
-        /* Títulos dos Cards */
         .card-title-custom {
             font-size: 26px;
             font-weight: 700;
@@ -145,47 +116,19 @@
             letter-spacing: -0.5px;
         }
 
-        /* TEXTO EM NEGRITO - Conforme solicitado */
         .card-text-custom {
             color: #1a2b49;
             font-size: 16px;
             line-height: 1.5;
             margin-bottom: 20px;
-            font-weight: 700; /* Modificado para Negrito */
+            font-weight: 700;
         }
 
-        /* Divisor sutil */
         .card-divider {
             border-top: 1px solid #eaedf2;
             margin-bottom: 20px;
         }
 
-        /* Lista de informações */
-        .card-list {
-            list-style: none;
-            padding: 0;
-            margin-bottom: 30px;
-        }
-
-        /* LISTA EM NEGRITO - Conforme solicitado */
-        .card-list li {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 14px;
-            color: #334155;
-            font-size: 15px;
-            font-weight: 700; /* Modificado para Negrito */
-        }
-
-        .card-list li i {
-            font-size: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Botão Oval com Seta */
         .btn-danger-custom {
             border: none !important;
             color: white !important;
@@ -207,8 +150,111 @@
             transform: translateY(-2px);
             opacity: 0.9;
         }
-    </style>
 
+        /* ========================================================
+           NOVO DESIGN DO CARD VERMELHO (.card-novo)
+           ======================================================== */
+        .card-novo{
+            background:#fff;
+            border-radius:20px;
+            padding:25px;
+            box-shadow:0 8px 20px rgba(0,0,0,.12);
+            position:relative;
+            overflow:hidden;
+            height:100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-novo::after{
+            content:'';
+            position:absolute;
+            width:180px;
+            height:180px;
+            background:#be0e13;
+            border-radius:50%;
+            bottom:-90px;
+            right:-90px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .topo-card{
+            display:flex;
+            align-items:center;
+            gap:15px;
+            margin-bottom:15px;
+        }
+
+        .icone-card{
+            width:65px;
+            height:65px;
+            background:#be0e13;
+            border-radius:50%;
+            color:white;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:28px;
+            flex-shrink:0;
+        }
+
+        .topo-card h2{
+            color:#be0e13;
+            font-size:28px;
+            font-weight:700;
+            margin:0;
+            line-height:1.2;
+        }
+
+        .descricao-card{
+            color:#444;
+            font-size:16px;
+            line-height:1.5;
+        }
+
+        .corpo-card {
+            margin-bottom: 20px;
+        }
+
+        .info-card{
+            margin-bottom:12px;
+            color:#333;
+            font-weight:600;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-card i{
+            color:#be0e13;
+            width:25px;
+            font-size: 18px;
+        }
+
+        .btn-card{
+            display:inline-flex;
+            align-items:center;
+            gap:12px;
+            padding:12px 24px;
+            background:#be0e13;
+            color:white;
+            text-decoration:none;
+            border-radius:10px;
+            font-weight:700;
+            margin-top:15px;
+            position:relative;
+            z-index:2;
+            transition:.3s;
+            width: fit-content;
+        }
+
+        .btn-card:hover{
+            background:#980b0f;
+            color:white;
+        }
+
+    </style>
 </head>
 <body>
 
@@ -243,33 +289,42 @@
         <div class="row justify-content-between">
 
             <div class="col-md-4 mb-4">
-                <div class="card-custom card-vermelho">
-                    <div>
-                        <div class="card-header-custom">
-                            <div class="icon-circle" style="background-color: #be0e13; box-shadow: 0 4px 10px rgba(190, 14, 19, 0.2);">
-                                <div class="shield-container">
-                                    <i class="bi bi-shield-fill shield-base"></i>
-                                    <i class="bi bi-x-lg x-overlay"></i>
-                                </div>
+                <div class="card-novo">
+                    <div class="corpo-card">
+                        <div class="topo-card">
+                            <div class="icone-card">
+                                <i class="bi bi-x-lg"></i>
                             </div>
-                            <h2 class="card-title-custom" style="color: #be0e13;">Cadastrar Seleções<br>de Fora</h2>
+                            <h2>
+                                Cadastrar Seleções<br>de Fora
+                            </h2>
                         </div>
 
-                        <p class="card-text-custom">
+                        <p class="descricao-card">
                             Cadastre seleções que ficaram de fora da Copa do Mundo e registre informações importantes sobre elas.
                         </p>
 
-                        <div class="card-divider"></div>
+                        <hr>
 
-                        <ul class="card-list">
-                            <li><i class="bi bi-shield-lock-fill" style="color: #be0e13;"></i> Nome da seleção</li>
-                            <li><i class="bi bi-people-fill" style="color: #be0e13;"></i> Confederação</li>
-                            <li><i class="bi bi-arrow-down-circle-fill" style="color: #be0e13;"></i> Motivo da não classificação</li>
-                        </ul>
+                        <div class="info-card">
+                            <i class="bi bi-trophy-fill"></i>
+                            Nome da seleção
+                        </div>
+
+                        <div class="info-card">
+                            <i class="bi bi-people-fill"></i>
+                            Confederação
+                        </div>
+
+                        <div class="info-card">
+                            <i class="bi bi-x-circle-fill"></i>
+                            Motivo da não classificação
+                        </div>
                     </div>
 
-                    <a href="#" class="btn btn-danger-custom" style="background-color: #be0e13 !important;">
-                        Clique aqui <i class="bi bi-arrow-right"></i>
+                    <a href="{% url 'lancarNotas' %}" class="btn-card">
+                        Clique aqui
+                        <i class="bi bi-arrow-right"></i>
                     </a>
                 </div>
             </div>
