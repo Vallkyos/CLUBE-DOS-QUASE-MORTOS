@@ -1,45 +1,145 @@
-{% extends 'usuarios/base.html' %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seleções no Sofá</title>
 
-{% block aba %}Lançar Notas{% endblock %}
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
 
-{% block conteudo %}
-<div class="card mt-4 mb-5">
-    <div class="card-body">
-        <h3 class="card-title">Cadastrar Notas</h3>
-        <p class="lead">Preencha todas as informações.</p>
-        <hr>
+body{
+    background-image:url("/static/img/Copa2026.jpg.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    min-height:100vh;
 
-        <form action="{% url 'lancarNotas' %}" method="POST">
-            {% csrf_token %}
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
 
-            <div class="mb-3">
-                <label class="form-label">Nome:</label>
-                <input type="text" class="form-control" value="{{ user.first_name }}" readonly>
-            </div>
+.card{
+    width:600px;
+    background:white;
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 8px 25px rgba(0,0,0,.25);
+    position:relative;
+    overflow:hidden;
+}
 
-            <div class="mb-3">
-                <label for="disciplinaName" class="form-label">Disciplina:</label>
-                <input type="text" id="disciplinaName" name="disciplina" class="form-control">
-            </div>
+.card::after{
+    content:'';
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:#be0e13;
+    border-radius:50%;
+    bottom:-90px;
+    right:-90px;
+}
 
-            <div class="mb-3">
-                <label for="notaAtividades" class="form-label">Nota das atividades:</label>
-                <input type="text" id="notaAtividades" name="nota_atividades" class="form-control">
-            </div>
+h1{
+    color:#be0e13;
+    margin-bottom:25px;
+    text-align:center;
+}
 
-            <div class="mb-3">
-                <label for="notaTrabalho" class="form-label">Nota do Trabalho:</label>
-                <input type="text" id="notaTrabalho" name="nota_trabalho" class="form-control">
-            </div>
+label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:bold;
+    color:#0057b8;
+}
 
-            <div class="mb-3">
-                <label for="notaProva" class="form-label">Nota da Prova:</label>
-                <input type="text" id="notaProva" name="nota_prova" class="form-control">
-            </div>
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:18px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    font-size:15px;
+}
 
-            <button type="submit" class="btn btn-success">Registrar Notas</button>
-            <a href="{% url 'home' %}" class="btn btn-secondary">Voltar</a>
-        </form>
-    </div>
+input:focus{
+    outline:none;
+    border-color:#009739;
+}
+
+.botoes{
+    display:flex;
+    gap:15px;
+    margin-top:15px;
+}
+
+.btn{
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    text-decoration:none;
+    color:white;
+}
+
+.btn-registrar{
+    background:#009739;
+}
+
+.btn-registrar:hover{
+    background:#00792e;
+}
+
+.btn-voltar{
+    background:#0057b8;
+}
+
+.btn-voltar:hover{
+    background:#004090;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+    <h1>Seleções no Sofá</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Nome da Seleção</label>
+        <input type="text" name="nome_selecao">
+
+        <label>Confederação</label>
+        <input type="text" name="confederacao">
+
+        <label>Motivo da Não Ida</label>
+        <input type="text" name="motivo_nao_ida">
+
+        <div class="botoes">
+            <button type="submit" class="btn btn-registrar">
+                Registrar
+            </button>
+
+            <a href="{% url 'home' %}" class="btn btn-voltar">
+                Voltar
+            </a>
+        </div>
+
+    </form>
+
 </div>
-{% endblock %}
+
+</body>
+</html>
