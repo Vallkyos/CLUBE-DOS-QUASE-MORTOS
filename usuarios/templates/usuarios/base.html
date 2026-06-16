@@ -10,77 +10,88 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <style>
-        body{
+        /* HTML e Body configurados para evitar transbordamento lateral e suportar zoom */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
             background-image: url("{% static 'img/copa2026.jpg.png' %}"); 
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
             background-attachment: fixed;
+            min-height: 100vh;
         }
 
         /* Estilização da Navbar - Amarelo Canário */
         .navbar-brand {
             color: #FFEF00 !important;
             font-weight: bold;
+            font-size: 1.25rem;
         }
 
         .navbar-nav .nav-link {
             color: #FFEF00 !important;
+            font-size: 1rem;
         }
 
         .navbar-nav .nav-link:hover {
             color: #CCA600 !important;
         }
 
-        .banner{
-            background-color:#0057b8;
-            color:white;
-            padding:40px;
-            border-radius:5px;
-            margin-top:50px;
-            margin-bottom:40px;
+        /* Banner Altamente Responsivo */
+        .banner {
+            background-color: #0057b8;
+            color: white;
+            padding: 2.5rem 2rem; /* Convertido para rem */
+            border-radius: 0.3125rem;
+            margin-top: 3rem;
+            margin-bottom: 2.5rem;
         }
 
-        .banner h1{
-            font-weight:300;
-            font-size:48px;
+        .banner h1 {
+            font-weight: 300;
+            font-size: calc(1.8rem + 1.5vw); /* Tamanho de fonte fluido baseado no tamanho da tela */
         }
 
-        footer{
-            background-color:#009739;
-            margin-top:50px;
+        footer {
+            background-color: #009739;
+            margin-top: 3rem;
         }
 
         footer p {
             color: #FFEF00 !important;
+            font-size: 1rem;
         }
 
         /* ========================================================
-           CÓDIGO DO DESIGN DOS CARDS (Azul e Verde) - ATUALIZADO
+           CÓDIGO DO DESIGN DOS CARDS (Azul e Verde) - OTIMIZADO PARA ZOOM
            ======================================================== */
         
         .card-custom {
-            background:#fff;
-            border:none !important;
-            border-radius:20px;
-            padding:25px;
-            box-shadow:0 8px 20px rgba(0,0,0,.12);
-            position:relative;
-            overflow:hidden;
-            height:100%;
-            display:flex;
-            flex-direction:column;
-            justify-content:space-between;
+            background: #fff;
+            border: none !important;
+            border-radius: 1.25rem; /* 20px */
+            padding: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,.12);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
-        /* Nova lógica para preencher o canto sem deixar frestas */
+        /* Círculos decorativos adaptáveis ao zoom (unidades em em/rem eliminam frestas e quebras horizontais) */
         .card-custom:after {
             content: "";
             position: absolute;
-            width: 180px;
-            height: 180px;
-            bottom: -90px;
-            right: -90px;
+            width: 11.25rem; /* 180px */
+            height: 11.25rem;
+            bottom: -5.625rem;
+            right: -5.625rem;
             border-radius: 50%;
             z-index: 1;
             pointer-events: none;
@@ -90,169 +101,169 @@
         .card-azul::after { background-color: #0057b8; }
         .card-verde::after { background-color: #009739; }
 
-        .card-header-custom{
-            display:flex;
-            align-items:center;
-            gap:15px;
-            margin-bottom:20px;
+        .card-header-custom {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
         }
 
         .icon-circle {
             color: white;
-            width: 65px;
-            height: 65px;
+            width: 4rem; /* ~64px */
+            height: 4rem;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 24px;
+            font-size: 1.5rem;
             flex-shrink: 0;
         }
 
-        .card-title-custom{
-            font-size:28px;
-            font-weight:700;
-            margin:0;
-            line-height:1.2;
+        .card-title-custom {
+            font-size: 1.5rem; /* Reduzido levemente para evitar quebras feias em zoom alto */
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.2;
         }
 
-        .card-text-custom{
-            color:#444;
-            font-size:16px;
-            line-height:1.5;
-            font-weight:600;
+        .card-text-custom {
+            color: #444;
+            font-size: 1rem;
+            line-height: 1.5;
+            font-weight: 600;
         }
 
-        .card-divider{
-            border-top:1px solid #ddd;
-            margin:20px 0;
+        .card-divider {
+            border-top: 1px solid #ddd;
+            margin: 1.25rem 0;
         }
 
-        .btn-danger-custom{
-            display:inline-flex;
-            align-items:center;
-            gap:12px;
-            padding:12px 24px !important;
-            color:white !important;
-            text-decoration:none;
-            border:none !important;
-            border-radius:10px !important;
-            font-weight:700;
-            margin-top:15px;
-            position:relative;
-            z-index:2;
-            transition:.3s;
-            width:fit-content;
+        .btn-danger-custom {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.5rem !important;
+            color: white !important;
+            text-decoration: none;
+            border: none !important;
+            border-radius: 0.625rem !important;
+            font-weight: 700;
+            margin-top: 1rem;
+            position: relative;
+            z-index: 2;
+            transition: .3s;
+            width: fit-content;
         }
 
-        .btn-danger-custom:hover{
-            opacity:.9;
-            transform:translateY(-2px);
+        .btn-danger-custom:hover {
+            opacity: .9;
+            transform: translateY(-2px);
         }
 
         /* ========================================================
-           NOVO DESIGN DO CARD VERMELHO (.card-novo)
+           NOVO DESIGN DO CARD VERMELHO (.card-novo) - OTIMIZADO PARA ZOOM
            ======================================================== */
-        .card-novo{
-            background:#fff;
-            border-radius:20px;
-            padding:25px;
-            box-shadow:0 8px 20px rgba(0,0,0,.12);
-            position:relative;
-            overflow:hidden;
-            height:100%;
+        .card-novo {
+            background: #fff;
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,.12);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
 
-        .card-novo::after{
-            content:'';
-            position:absolute;
-            width:180px;
-            height:180px;
-            background:#be0e13;
-            border-radius:50%;
-            bottom:-90px;
-            right:-90px;
+        .card-novo::after {
+            content: '';
+            position: absolute;
+            width: 11.25rem;
+            height: 11.25rem;
+            background: #be0e13;
+            border-radius: 50%;
+            bottom: -5.625rem;
+            right: -5.625rem;
             z-index: 1;
             pointer-events: none;
         }
 
-        .topo-card{
-            display:flex;
-            align-items:center;
-            gap:15px;
-            margin-bottom:20px;
+        .topo-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
         }
 
-        .icone-card{
-            width:65px;
-            height:65px;
-            background:#be0e13;
-            border-radius:50%;
-            color:white;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            font-size:28px;
-            flex-shrink:0;
+        .icone-card {
+            width: 4rem;
+            height: 4rem;
+            background: #be0e13;
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
         }
 
-        .topo-card h2{
-            color:#be0e13;
-            font-size:28px;
-            font-weight:700;
-            margin:0;
-            line-height:1.2;
+        .topo-card h2 {
+            color: #be0e13;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.2;
         }
 
-        .descricao-card{
-            color:#444;
-            font-size:16px;
-            line-height:1.5;
+        .descricao-card {
+            color: #444;
+            font-size: 1rem;
+            line-height: 1.5;
         }
 
         .corpo-card {
-            margin-bottom: 20px;
+            margin-bottom: 1.25rem;
         }
 
-        .info-card{
-            margin-bottom:12px;
-            color:#333;
-            font-weight:600;
+        .info-card {
+            margin-bottom: 0.75rem;
+            color: #333;
+            font-weight: 600;
             display: flex;
             align-items: center;
+            font-size: 0.95rem;
         }
 
-        .info-card i{
-            color:#be0e13;
-            width:25px;
-            font-size: 18px;
+        .info-card i {
+            color: #be0e13;
+            width: 1.5rem;
+            font-size: 1.1rem;
         }
 
-        .btn-card{
-            display:inline-flex;
-            align-items:center;
-            gap:12px;
-            padding:12px 24px;
-            background:#be0e13;
-            color:white;
-            text-decoration:none;
-            border-radius:10px;
-            font-weight:700;
-            margin-top:15px;
-            position:relative;
-            z-index:2;
-            transition:.3s;
+        .btn-card {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            background: #be0e13;
+            color: white;
+            text-decoration: none;
+            border-radius: 0.625rem;
+            font-weight: 700;
+            margin-top: 1rem;
+            position: relative;
+            z-index: 2;
+            transition: .3s;
             width: fit-content;
         }
 
-        .btn-card:hover{
-            background:#980b0f;
-            color:white;
+        .btn-card:hover {
+            background: #980b0f;
+            color: white;
         }
-
     </style>
 </head>
 <body>
@@ -285,9 +296,9 @@
             </p>
         </div>
 
-        <div class="row justify-content-between">
+        <div class="row g-4">
 
-            <div class="col-md-4 mb-4">
+            <div class="col-lg-4 col-md-6 col-12">
                 <div class="card-novo">
                     <div class="corpo-card">
                         <div class="topo-card">
@@ -328,7 +339,7 @@
                 </div>
             </div>
 
-            <div class="col-md-4 mb-4">
+            <div class="col-lg-4 col-md-6 col-12">
                 <div class="card-custom card-azul">
                     <div>
                         <div class="card-header-custom">
@@ -341,14 +352,16 @@
                             Nesta opção você poderá alterar todas as notas já lançadas, inclusive excluir alguma nota quando necessária.
                         </p>
                     </div>
-                    <div class="card-divider"></div>
-                    <a href="#" class="btn btn-danger-custom" style="background-color: #0057b8 !important;">
-                        Clique aqui <i class="bi bi-arrow-right"></i>
-                    </a>
+                    <div>
+                        <div class="card-divider"></div>
+                        <a href="#" class="btn btn-danger-custom" style="background-color: #0057b8 !important;">
+                            Clique aqui <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
 
-            <div class="col-md-4 mb-4">
+            <div class="col-lg-4 col-md-12 col-12">
                 <div class="card-custom card-verde">
                     <div>
                         <div class="card-header-custom">
@@ -361,10 +374,12 @@
                             Nesta opção você poderá visualizar todas as notas já lançadas referentes às suas disciplinas.
                         </p>
                     </div>
-                    <div class="card-divider"></div>
-                    <a href="#" class="btn btn-danger-custom" style="background-color: #009739 !important;">
-                        Clique aqui <i class="bi bi-arrow-right"></i>
-                    </a>
+                    <div>
+                        <div class="card-divider"></div>
+                        <a href="#" class="btn btn-danger-custom" style="background-color: #009739 !important;">
+                            Clique aqui <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
 
