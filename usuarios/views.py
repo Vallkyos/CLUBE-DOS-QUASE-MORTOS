@@ -105,37 +105,37 @@ def excluirSelecionadas(request):
 # --- Views das páginas individuais das seleções ---
 
 def brasil(request):
-    return render(request, 'selecoes/brasil.html')
+    return render(request, 'usuarios/brasil.html')
 
 def argentina(request):
-    return render(request, 'selecoes/argentina.html')
+    return render(request, 'usuarios/argentina.html')
 
 def franca(request):
-    return render(request, 'selecoes/franca.html')
+    return render(request, 'usuarios/franca.html')
 
 def espanha(request):
-    return render(request, 'selecoes/espanha.html')
+    return render(request, 'usuarios/espanha.html')
 
 def alemanha(request):
-    return render(request, 'selecoes/alemanha.html')
+    return render(request, 'usuarios/alemanha.html')
 
 def portugal(request):
-    return render(request, 'selecoes/portugal.html')
+    return render(request, 'usuarios/portugal.html')
 
 def inglaterra(request):
-    return render(request, 'selecoes/inglaterra.html')
+    return render(request, 'usuarios/inglaterra.html')
 
 def mexico(request):
-    return render(request, 'selecoes/mexico.html')
+    return render(request, 'usuarios/mexico.html')
 
 def eua(request):
-    return render(request, 'selecoes/eua.html')
+    return render(request, 'usuarios/eua.html')
 
 def canada(request):
-    return render(request, 'selecoes/canada.html')
+    return render(request, 'usuarios/canada.html')
 
 def japao(request):
-    return render(request, 'selecoes/japao.html')
+    return render(request, 'usuarios/japao.html')
 
 def holanda(request):
-    return render(request, 'selecoes/holanda.html')
+    return render(request, 'usuarios/holanda.html')
