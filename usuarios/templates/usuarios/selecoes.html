@@ -129,10 +129,7 @@
 
         /* Itens da lista com novos gradientes */
         .lista ul li {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1rem;
+            padding: 0; /* Zerado para o link ocupar todo o espaço clicável */
             font-size: 1.25rem;
             border-radius: 0.9375rem;
             margin-bottom: 0.625rem;
@@ -147,6 +144,20 @@
             box-shadow: 0 3px 10px rgba(0,87,184,0.12);
             transition: .3s;
             word-break: break-word; /* Protege contra textos gigantes */
+            overflow: hidden;
+        }
+
+        /* Estilização do Link interno da Lista */
+        .card-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            text-decoration: none;
+            color: black;
+            width: 100%;
+            box-sizing: border-box;
+            transition: .3s;
         }
 
         .lista ul li:hover {
@@ -162,6 +173,10 @@
             );
         }
 
+        .card-link:hover {
+            color: black;
+        }
+
         .lista ul li:last-child {
             margin-bottom: 0;
         }
@@ -172,7 +187,7 @@
         }
 
         .item-sofa {
-            padding: 1rem;
+            padding: 1rem !important; /* Força o padding correto que o li padrão removeu */
         }
 
         .info-selecao {
@@ -299,52 +314,76 @@
 
     <ul>
         <li>
-            <img src="{% static 'img/Brasil.png' %}" class="bandeira" alt="Brasil">
-            Brasil
+            <a href="{% url 'brasil' %}" class="card-link">
+                <img src="{% static 'img/Brasil.png' %}" class="bandeira" alt="Brasil">
+                Brasil
+            </a>
         </li>
         <li>
-            <img src="{% static 'img/Argentina.png' %}" class="bandeira" alt="Argentina">
-            Argentina
+            <a href="{% url 'argentina' %}" class="card-link">
+                <img src="{% static 'img/Argentina.png' %}" class="bandeira" alt="Argentina">
+                Argentina
+            </a>
         </li>
         <li>
-            <img src="{% static 'img/Franca.png' %}" class="bandeira" alt="França">
-            França
+            <a href="{% url 'franca' %}" class="card-link">
+                <img src="{% static 'img/Franca.png' %}" class="bandeira" alt="França">
+                França
+            </a>
         </li>
         <li>
-            <img src="{% static 'img/Espanha.png' %}" class="bandeira" alt="Espanha">
-            Espanha
+            <a href="{% url 'espanha' %}" class="card-link">
+                <img src="{% static 'img/Espanha.png' %}" class="bandeira" alt="Espanha">
+                Espanha
+            </a>
         </li>
          <li>
-            <img src="{% static 'img/Alemanha.png' %}" class="bandeira" alt="Alemanha">
-            Alemanha
+            <a href="{% url 'alemanha' %}" class="card-link">
+                <img src="{% static 'img/Alemanha.png' %}" class="bandeira" alt="Alemanha">
+                Alemanha
+            </a>
         </li>
          <li>
-            <img src="{% static 'img/Portugal.png' %}" class="bandeira" alt="Portugal">
-            Portugal
+            <a href="{% url 'portugal' %}" class="card-link">
+                <img src="{% static 'img/Portugal.png' %}" class="bandeira" alt="Portugal">
+                Portugal
+            </a>
         </li>
         <li>
-            <img src="{% static 'img/Inglaterra.png' %}" class="bandeira" alt="Inglaterra">
-            Inglaterra
+            <a href="{% url 'inglaterra' %}" class="card-link">
+                <img src="{% static 'img/Inglaterra.png' %}" class="bandeira" alt="Inglaterra">
+                Inglaterra
+            </a>
         </li>
         <li>
-            <img src="{% static 'img/Mexico.png' %}" class="bandeira" alt="México">
-            México
+            <a href="{% url 'mexico' %}" class="card-link">
+                <img src="{% static 'img/Mexico.png' %}" class="bandeira" alt="México">
+                México
+            </a>
         </li>
         <li>
-            <img src="{% static 'img/EUA.png' %}" class="bandeira" alt="EUA">
-            EUA
+            <a href="{% url 'eua' %}" class="card-link">
+                <img src="{% static 'img/EUA.png' %}" class="bandeira" alt="EUA">
+                EUA
+            </a>
         </li>
         <li>
-            <img src="{% static 'img/Canada.png' %}" class="bandeira" alt="Canadá">
-            Canadá
+            <a href="{% url 'canada' %}" class="card-link">
+                <img src="{% static 'img/Canada.png' %}" class="bandeira" alt="Canadá">
+                Canadá
+            </a>
         </li>
         <li>
-            <img src="{% static 'img/Japao.png' %}" class="bandeira" alt="Japão">
-            Japão
+            <a href="{% url 'japao' %}" class="card-link">
+                <img src="{% static 'img/Japao.png' %}" class="bandeira" alt="Japão">
+                Japão
+            </a>
         </li>
         <li>
-            <img src="{% static 'img/Holanda.png' %}" class="bandeira" alt="Holanda">
-            Holanda
+            <a href="{% url 'holanda' %}" class="card-link">
+                <img src="{% static 'img/Holanda.png' %}" class="bandeira" alt="Holanda">
+                Holanda
+            </a>
         </li>
     </ul>
 
@@ -377,7 +416,7 @@
                 </div>
             </li>
             {% empty %}
-            <li>Nenhuma Seleção Assistindo no Sofá.</li>
+            <li class="item-sofa">Nenhuma Seleção Assistindo no Sofá.</li>
             {% endfor %}
         </ul>
 

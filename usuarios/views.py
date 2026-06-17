@@ -17,7 +17,7 @@ def login(request):
         user = authenticate(request, username=email, password=senha)
         if user:
             login_django(request, user)
-            return render(request, 'usuarios/home.html')
+            return redirect('home') 
 
         return render(
             request,
@@ -93,7 +93,6 @@ def excluirSelecao(request, id):
     messages.success(request, 'Seleção removida com sucesso!')
     return redirect('/usuarios/selecoes/#sofa')
 
-# Função atualizada com a sua lógica direta de exclusão em massa e foco na âncora do sofá
 def excluirSelecionadas(request):
     if request.method == 'POST':
         ids = request.POST.getlist('selecoes')
@@ -101,3 +100,42 @@ def excluirSelecionadas(request):
         if ids:
             Selecao.objects.filter(id__in=ids).delete()
     return redirect('/usuarios/selecoes/#sofa')
+
+
+# --- Views das páginas individuais das seleções ---
+
+def brasil(request):
+    return render(request, 'selecoes/brasil.html')
+
+def argentina(request):
+    return render(request, 'selecoes/argentina.html')
+
+def franca(request):
+    return render(request, 'selecoes/franca.html')
+
+def espanha(request):
+    return render(request, 'selecoes/espanha.html')
+
+def alemanha(request):
+    return render(request, 'selecoes/alemanha.html')
+
+def portugal(request):
+    return render(request, 'selecoes/portugal.html')
+
+def inglaterra(request):
+    return render(request, 'selecoes/inglaterra.html')
+
+def mexico(request):
+    return render(request, 'selecoes/mexico.html')
+
+def eua(request):
+    return render(request, 'selecoes/eua.html')
+
+def canada(request):
+    return render(request, 'selecoes/canada.html')
+
+def japao(request):
+    return render(request, 'selecoes/japao.html')
+
+def holanda(request):
+    return render(request, 'selecoes/holanda.html')

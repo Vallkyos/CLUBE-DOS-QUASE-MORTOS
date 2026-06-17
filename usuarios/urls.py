@@ -12,4 +12,16 @@ urlpatterns = [
     views.excluirSelecionadas,
     name='excluirSelecionadas'
 ),
+    path('brasil/', views.brasil, name='brasil'),
+    path('argentina/', views.argentina, name='argentina'),
+    path('franca/', views.franca, name='franca'),
+    path('espanha/', views.espanha, name='espanha'),
+    path('alemanha/', views.alemanha, name='alemanha'),
+    path('portugal/', views.portugal, name='portugal'),
+    path('inglaterra/', views.inglaterra, name='inglaterra'),
+    path('mexico/', views.mexico, name='mexico'),
+    path('eua/', views.eua, name='eua'),
+    path('canada/', views.canada, name='canada'),
+    path('japao/', views.japao, name='japao'),
+    path('holanda/', views.holanda, name='holanda'),
 ]
