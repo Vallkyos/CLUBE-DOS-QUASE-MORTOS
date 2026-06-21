@@ -107,12 +107,11 @@
             itemPrice.innerText = info.price;
             itemDescription.innerText = info.desc;
 
-            // Mostra o campo de endereço se o item selecionado for físico
             if (info.fisico) {
                 boxEndereco.style.display = 'block';
             } else {
                 boxEndereco.style.display = 'none';
-                inputEndereco.value = ''; // Limpa se mudar para digital
+                inputEndereco.value = ''; 
             }
         }
     }
@@ -120,7 +119,6 @@
     selectEdicao.addEventListener('change', atualizarInterface);
     window.addEventListener('DOMContentLoaded', atualizarInterface);
 
-    // Validação antes do envio
     form.addEventListener('submit', function(e) {
         const info = dadosProdutos[selectEdicao.value];
         if (info && info.fisico && inputEndereco.value.trim() === "") {

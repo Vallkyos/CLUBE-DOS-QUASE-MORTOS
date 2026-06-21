@@ -6,11 +6,11 @@
 
 <style>
     .instrucoes-fantasmas {
-        display: none; /* Escondido por padrão */
+        display: none;
         opacity: 0;
     }
     
-    /* O truque mágico: quando o input ganha foco (é clicado), a instrução que vem depois dele aparece suavemente */
+
     input:focus ~ .instrucoes-fantasmas {
         display: block;
         animation: aparecer 0.4s ease forwards;

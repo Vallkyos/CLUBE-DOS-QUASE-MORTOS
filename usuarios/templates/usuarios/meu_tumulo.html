@@ -16,7 +16,7 @@
                 <span class="text-warning d-block fw-bold mb-2">📋 Estatuto do Clube:</span>
                 <span class="small text-light d-block"><strong>Status:</strong> Quase Morto</span>
             </div>
-            <!-- Botão de Sair (Logout Seguro do Django) -->
+
             <form action="{% url 'logout' %}" method="post" class="w-100">
             <form action="{% url 'logout' %}" method="post" class="w-100">
                 {% csrf_token %}
@@ -94,7 +94,7 @@
                                     {% endif %}
                                 </td>
                                 <td>
-                                    <!-- Regra de Negócio: Só edita/exclui se ainda não foi enviado -->
+
                                     {% if p.status == 'aguardando' or p.status == 'pago' %}
                                         <a href="{% url 'editar_pedido' p.id %}" class="btn btn-xs btn-warning py-0 px-1" style="font-size: 0.75rem;">Editar</a>
                                         <a href="{% url 'excluir_pedido' p.id %}" class="btn btn-xs btn-danger py-0 px-1" style="font-size: 0.75rem;">Excluir</a>

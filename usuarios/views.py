@@ -108,7 +108,7 @@ def criar_pedido(request):
             pedido = form.save(commit=False)
             pedido.usuario = request.user
             
-            # Tabela de preços fixa no back-end por segurança
+
             tabela_precos = {
                 'padrao': 50.00,
                 'deluxe': 80.00,
@@ -116,21 +116,21 @@ def criar_pedido(request):
                 'poster': 30.00,
                 'caderno': 40.00
             }
-            # Calcula o preço final
+
             preco_unitario = tabela_precos.get(pedido.edicao, 0.00)
             pedido.preco = preco_unitario * pedido.quantidade
             
-            # Força o status inicial
+  
             pedido.status = 'aguardando'
             pedido.save()
             
-            # Redireciona para a tela do PIX passando o ID do pedido
+
             return redirect('pagamento_pix', id=pedido.id)
     else:
         form = PedidoForm()
     return render(request, 'usuarios/form_pedido.html', {'form': form, 'acao': 'Novo Pedido Macabro'})
 
-# --- NOVAS VIEWS (COLE NO FINAL DO ARQUIVO) ---
+
 
 @login_required(login_url='login')
 def pagamento_pix(request, id):
@@ -139,13 +139,13 @@ def pagamento_pix(request, id):
 
 @login_required(login_url='login')
 def meu_tumulo(request):
-    # Captura o filtro se o usuário selecionar alguma opção
+   
     filtro_edicao = request.GET.get('filtro_edicao')
     
-    # Busca os pedidos do usuário logado (do mais recente para o mais antigo)
+    
     pedidos = Pedido.objects.filter(usuario=request.user).order_by('-data_pedido')
     
-    # Aplica o filtro obrigatório do CRUD se solicitado
+    
     if filtro_edicao:
         pedidos = pedidos.filter(edicao=filtro_edicao)
         
