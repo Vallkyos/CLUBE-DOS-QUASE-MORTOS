@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Aguardando Pagamento - Clube dos Quase Mortos{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5 mb-5">
+    <div class="col-md-6 text-center">
+        <div class="card bg-dark text-light border-danger shadow p-4">
+            <h3 class="titulo-jogo text-danger mb-3">INVOCANDO PAGAMENTO</h3>
+            <p class="small text-light opacity-75">Seu pedido <strong>#{{ pedido.id }}</strong> foi gerado com sucesso no submundo.</p>
+            
+            <div class="bg-black border border-danger my-4 p-4 rounded d-inline-block mx-auto">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=ClubeDosQuaseMortosPedido{{ pedido.id }}Valor{{ pedido.preco }}" 
+                     alt="QR Code Pix" class="img-fluid border border-light p-2 bg-white" style="max-width: 200px;">
+                <span class="d-block mt-3 text-warning fw-bold fs-4">Total: R$ {{ pedido.preco }}</span>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-center gap-3 mb-4">
+                <div class="spinner-border text-danger spinner-border-sm" role="status"></div>
+                <span class="text-white-50 small">Aguardando confirmação da transação pelo além...</span>
+            </div>
+
+            <p class="small text-muted mb-4">
+                <em>Para fins de avaliação acadêmica, esta página simulará a aprovação automática e te redirecionará em 8 segundos.</em>
+            </p>
+
+            <a href="{% url 'meu_tumulo' %}" class="btn btn-outline-light btn-sm w-100">Ir para Meus Pedidos Manualmente</a>
+        </div>
+    </div>
+</div>
+<script>
+    setTimeout(function(){
+        window.location.href = "{% url 'meu_tumulo' %}";
+    }, 8000);
+</script>
+{% endblock %}

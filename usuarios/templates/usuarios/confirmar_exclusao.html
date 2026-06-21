@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Excluir Pedido - Clube dos Quase Mortos{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card bg-dark text-light border-danger mt-5 text-center">
+            <div class="card-body">
+                <h2 class="titulo-jogo text-danger mb-4">TEM CERTEZA?</h2>
+                <p class="fs-5">Deseja realmente cancelar o pedido <strong>#{{ pedido.id }} ({{ pedido.get_edicao_display }})</strong>?</p>
+                <p class="text-muted">Essa ação não pode ser desfeita. O fantasma não aceita devoluções de almas.</p>
+                
+                <form method="POST" class="mt-4">
+                    {% csrf_token %}
+                    <a href="{% url 'meu_tumulo' %}" class="btn btn-outline-light me-3">Fiquei com Medo (Voltar)</a>
+                    <button type="submit" class="btn btn-danger">Sim, Excluir Pedido</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

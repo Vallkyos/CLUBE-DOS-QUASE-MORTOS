@@ -5,137 +5,151 @@ from django.contrib.auth import authenticate
 from django.contrib.auth import login as login_django
 from django.contrib import messages
 
-from .models import Selecao
+from .models import Pedido
+from .forms import PedidoForm
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from .forms import PedidoForm, CadastroForm, LoginForm
 
-def login(request):
-    if request.method == 'GET':
-        return render(request, 'usuarios/login.html')
-    if request.method == 'POST':
-        email = request.POST['email']
-        senha = request.POST['senha']
+import os
+from django.conf import settings
+from django.shortcuts import render
 
-        user = authenticate(request, username=email, password=senha)
-        if user:
-            login_django(request, user)
-            return redirect('home') 
-
-        return render(
-            request,
-            'usuarios/login.html',
-            {'erro': 'E-mail ou senha inválidos!'}
-        )
-
-def cadastro(request):
-    if request.method == 'GET':
-        return render(request, 'usuarios/cadastro.html')
-
-    username = request.POST.get('email')
-    email = request.POST.get('email')
-    password = request.POST.get('senha')
-    first_name = request.POST.get('nome')
-
-    user = User.objects.filter(username=username).first()
-
-    if user:
-        return HttpResponse('Usuário já existente!')
-
-    user = User.objects.create_user(
-        username=username,
-        email=email,
-        password=password,
-        first_name=first_name
-    )
-
-    user.save()
-
-    messages.success(request, 'Usuário cadastrado com sucesso!')
-
-    return redirect('/usuarios/login/')
-
-
-def lancarNotas(request):
-    return render(request, 'usuarios/lancarNotas.html')
+from django.contrib import messages
 
 def home(request):
+    return render(request, 'usuarios/sobre.html')
+
+def cadastro_view(request):
+    if request.method == 'POST':
+        form = CadastroForm(request.POST) 
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Cadastro realizado com sucesso!')
+            return redirect('login')
+    else:
+        form = CadastroForm() 
+    return render(request, 'usuarios/cadastro.html', {'form': form})
+
+def login_view(request):
+    if request.method == 'POST':
+        form = LoginForm(request, data=request.POST) 
+        if form.is_valid():
+            usuario = form.get_user()
+            login(request, usuario)
+            return redirect('meu_tumulo')
+    else:
+        form = LoginForm() 
+    return render(request, 'usuarios/login.html', {'form': form})
+
+def logout_view(request):
+    logout(request)
+    return redirect('login')
+
+
+@login_required(login_url='login')
+def home_view(request):
     return render(request, 'usuarios/home.html')
 
-def lancarSelecao(request):
+
+@login_required(login_url='login')
+def criar_pedido(request):
     if request.method == 'POST':
-        nome_selecao = request.POST.get('nome_selecao')
-        confederacao = request.POST.get('confederacao')
-        motivo_nao_ida = request.POST.get('motivo_nao_ida')
+        form = PedidoForm(request.POST)
+        if form.is_valid():
+            pedido = form.save(commit=False)
+            pedido.usuario = request.user 
+            pedido.save()
+            return redirect('meu_tumulo')
+    else:
+        form = PedidoForm()
+    return render(request, 'usuarios/form_pedido.html', {'form': form, 'acao': 'Novo Pedido Macabro'})
 
-        selecao = Selecao(
-            nome_selecao=nome_selecao,
-            confederacao=confederacao,
-            motivo_nao_ida=motivo_nao_ida
-        )
-        selecao.save()
 
-        messages.success(request, 'Seleção registrada com sucesso!')
-        return redirect('/usuarios/lancarNotas/') 
+@login_required(login_url='login')
+def editar_pedido(request, id):
+    pedido = get_object_or_404(Pedido, id=id, usuario=request.user)
+    if request.method == 'POST':
+        form = PedidoForm(request.POST, instance=pedido)
+        if form.is_valid():
+            form.save()
+            return redirect('meu_tumulo')
+    else:
+        form = PedidoForm(instance=pedido)
+    return render(request, 'usuarios/form_pedido.html', {'form': form, 'acao': 'Editar Pedido'})
 
-    return render(request, 'usuarios/lancarNotas.html')
+@login_required(login_url='login')
+def excluir_pedido(request, id):
+    pedido = get_object_or_404(Pedido, id=id, usuario=request.user)
+    if request.method == 'POST':
+        pedido.delete()
+        return redirect('meu_tumulo')
+    return render(request, 'usuarios/confirmar_exclusao.html', {'pedido': pedido})
 
-def selecoes(request):
-    selecoes_sofa = Selecao.objects.all()
-
-    return render(
-        request,
-        'usuarios/selecoes.html',
-        {'selecoes_sofa': selecoes_sofa}
-    )
-
-def excluirSelecao(request, id):
-    selecao = get_object_or_404(Selecao, id=id)
-    selecao.delete()
+def sobre(request):
+    pasta_imagens = os.path.join(settings.BASE_DIR, 'static', 'img', 'screenshots')
     
-    messages.success(request, 'Seleção removida com sucesso!')
-    return redirect('/usuarios/selecoes/#sofa')
+    imagens_carrossel = []
+    
+    if os.path.exists(pasta_imagens):
+        imagens_carrossel = [img for img in os.listdir(pasta_imagens) if img.endswith(('.png', '.jpg', '.jpeg'))]
+        
+    return render(request, 'usuarios/sobre.html', {'imagens_carrossel': imagens_carrossel})
 
-def excluirSelecionadas(request):
+def contato(request):
+    return render(request, 'usuarios/contato.html')
+
+@login_required(login_url='login')
+def criar_pedido(request):
     if request.method == 'POST':
-        ids = request.POST.getlist('selecoes')
+        form = PedidoForm(request.POST)
+        if form.is_valid():
+            pedido = form.save(commit=False)
+            pedido.usuario = request.user
+            
+            # Tabela de preços fixa no back-end por segurança
+            tabela_precos = {
+                'padrao': 50.00,
+                'deluxe': 80.00,
+                'colecionador': 150.00,
+                'poster': 30.00,
+                'caderno': 40.00
+            }
+            # Calcula o preço final
+            preco_unitario = tabela_precos.get(pedido.edicao, 0.00)
+            pedido.preco = preco_unitario * pedido.quantidade
+            
+            # Força o status inicial
+            pedido.status = 'aguardando'
+            pedido.save()
+            
+            # Redireciona para a tela do PIX passando o ID do pedido
+            return redirect('pagamento_pix', id=pedido.id)
+    else:
+        form = PedidoForm()
+    return render(request, 'usuarios/form_pedido.html', {'form': form, 'acao': 'Novo Pedido Macabro'})
 
-        if ids:
-            Selecao.objects.filter(id__in=ids).delete()
-    return redirect('/usuarios/selecoes/#sofa')
+# --- NOVAS VIEWS (COLE NO FINAL DO ARQUIVO) ---
 
+@login_required(login_url='login')
+def pagamento_pix(request, id):
+    pedido = get_object_or_404(Pedido, id=id, usuario=request.user)
+    return render(request, 'usuarios/aguardando_pagamento.html', {'pedido': pedido})
 
-# --- Views das páginas individuais das seleções ---
-
-def brasil(request):
-    return render(request, 'usuarios/brasil.html')
-
-def argentina(request):
-    return render(request, 'usuarios/argentina.html')
-
-def franca(request):
-    return render(request, 'usuarios/franca.html')
-
-def espanha(request):
-    return render(request, 'usuarios/espanha.html')
-
-def alemanha(request):
-    return render(request, 'usuarios/alemanha.html')
-
-def portugal(request):
-    return render(request, 'usuarios/portugal.html')
-
-def inglaterra(request):
-    return render(request, 'usuarios/inglaterra.html')
-
-def mexico(request):
-    return render(request, 'usuarios/mexico.html')
-
-def eua(request):
-    return render(request, 'usuarios/eua.html')
-
-def canada(request):
-    return render(request, 'usuarios/canada.html')
-
-def japao(request):
-    return render(request, 'usuarios/japao.html')
-
-def holanda(request):
-    return render(request, 'usuarios/holanda.html')
+@login_required(login_url='login')
+def meu_tumulo(request):
+    # Captura o filtro se o usuário selecionar alguma opção
+    filtro_edicao = request.GET.get('filtro_edicao')
+    
+    # Busca os pedidos do usuário logado (do mais recente para o mais antigo)
+    pedidos = Pedido.objects.filter(usuario=request.user).order_by('-data_pedido')
+    
+    # Aplica o filtro obrigatório do CRUD se solicitado
+    if filtro_edicao:
+        pedidos = pedidos.filter(edicao=filtro_edicao)
+        
+    return render(request, 'usuarios/meu_tumulo.html', {
+        'pedidos': pedidos, 
+        'filtro_edicao': filtro_edicao
+    })

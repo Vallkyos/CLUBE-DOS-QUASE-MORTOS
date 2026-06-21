@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Meu Túmulo - Painel de Controle{% endblock %}
+
+{% block content %}
+<div class="row mt-4 mb-5">
+    <div class="col-md-4 mb-4">
+        <div class="card bg-dark text-light border-danger shadow text-center p-4">
+            <div class="border border-danger rounded-circle bg-black mx-auto d-flex align-items-center justify-content-center mb-3 shadow" style="width: 120px; height: 120px;">
+                <span style="font-size: 3.5rem;">💀</span>
+            </div>
+            <h4 class="text-danger fw-bold mb-1 text-break">{{ user.username }}</h4>
+            <span class="small text-white-50 d-block mb-4 text-break">{{ user.email }}</span>
+            
+            <div class="bg-black p-3 rounded border border-secondary text-start mb-4">
+                <span class="text-warning d-block fw-bold mb-2">📋 Estatuto do Clube:</span>
+                <span class="small text-light d-block"><strong>Status:</strong> Quase Morto</span>
+            </div>
+            <!-- Botão de Sair (Logout Seguro do Django) -->
+            <form action="{% url 'logout' %}" method="post" class="w-100">
+            <form action="{% url 'logout' %}" method="post" class="w-100">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-light w-100">🚪 Voltar para o Além (Sair)</button>
+            </form>
+            <a href="{% url 'criar_pedido' %}" class="btn btn-terror w-100 mb-2">➕ Novo Pedido Macabro</a>
+            
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card bg-dark text-light border-danger mb-4 shadow">
+            <div class="card-header border-danger">
+                <h5 class="titulo-jogo mb-0 fs-5 text-warning">📂 Cofre Digital (Downloads Disponíveis)</h5>
+            </div>
+            <div class="card-body bg-black m-2 rounded border border-secondary">
+                <p class="small text-white-50">Links de acesso imediatos para suas aquisições digitais:</p>
+                <div class="list-group bg-dark">
+                    <div class="list-group-item bg-dark border-secondary text-light d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="d-block fw-bold text-danger">Clube dos Quase Mortos - Versão Alpha v0.1</span>
+                            <span class="small text-muted">Disponível para Windows de 64 bits</span>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger" onclick="alert('Iniciando download do executável simulado... 👻')">Baixar Jogo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card bg-dark text-light border-danger shadow">
+            <div class="card-header border-danger">
+                <h5 class="titulo-jogo mb-0 fs-5">📜 Painel de Controle de Pedidos</h5>
+            </div>
+            <div class="card-body">
+                
+                <form method="GET" class="d-flex align-items-center mb-3 bg-black p-2 rounded border border-secondary">
+                    <select name="filtro_edicao" class="form-select form-select-sm bg-dark text-light border-danger me-2">
+                        <option value="">Todas as Edições</option>
+                        <option value="padrao" {% if filtro_edicao == 'padrao' %}selected{% endif %}>Edição Padrão</option>
+                        <option value="deluxe" {% if filtro_edicao == 'deluxe' %}selected{% endif %}>Edição Deluxe</option>
+                        <option value="colecionador" {% if filtro_edicao == 'colecionador' %}selected{% endif %}>Edição Quase Morto</option>
+                        <option value="poster" {% if filtro_edicao == 'poster' %}selected{% endif %}>Poster Exclusivo</option>
+                        <option value="caderno" {% if filtro_edicao == 'caderno' %}selected{% endif %}>Caderno de Anotações</option>
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-outline-danger me-1">Filtrar</button>
+                    <a href="{% url 'meu_tumulo' %}" class="btn btn-sm btn-outline-light">Limpar</a>
+                </form>
+
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped table-bordered border-secondary mb-0 style-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Item</th>
+                                <th>Preço</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for p in pedidos %}
+                            <tr>
+                                <td>#{{ p.id }}</td>
+                                <td>{{ p.get_edicao_display }}</td>
+                                <td class="text-warning">R$ {{ p.preco }}</td>
+                                <td>
+                                    {% if p.status == 'aguardando' %}
+                                        <span class="badge bg-secondary">Aguardando</span>
+                                    {% elif p.status == 'pago' %}
+                                        <span class="badge bg-success">Pago</span>
+                                    {% elif p.status == 'enviado' %}
+                                        <span class="badge bg-warning text-dark">Enviado</span>
+                                    {% elif p.status == 'entregue' %}
+                                        <span class="badge bg-info text-dark">Entregue</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <!-- Regra de Negócio: Só edita/exclui se ainda não foi enviado -->
+                                    {% if p.status == 'aguardando' or p.status == 'pago' %}
+                                        <a href="{% url 'editar_pedido' p.id %}" class="btn btn-xs btn-warning py-0 px-1" style="font-size: 0.75rem;">Editar</a>
+                                        <a href="{% url 'excluir_pedido' p.id %}" class="btn btn-xs btn-danger py-0 px-1" style="font-size: 0.75rem;">Excluir</a>
+                                    {% else %}
+                                        <span class="text-white-50 small" title="Itens já enviados não podem ser alterados">🔒 Bloqueado</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center text-white-50 small">Nenhum registro espectral encontrado.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sobre - Clube dos Quase Mortos{% endblock %}
+
+{% block content %}
+<style>
+    /* ESTILOS DA GALERIA TIPO STEAM */
+    .steam-gallery {
+        background-color: #0a0a0a;
+        padding: 15px;
+        border: 1px solid #c90000;
+        border-radius: 5px;
+    }
+    .main-image-container {
+        width: 100%;
+        height: 400px;
+        background-color: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+    .main-image-container img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+    .thumbnails-container {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+    .thumbnail {
+        width: 120px;
+        height: 68px; /* Proporção aproximada de 16:9 */
+        object-fit: cover;
+        cursor: pointer;
+        opacity: 0.5;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+    }
+    .thumbnail:hover, .thumbnail.active {
+        opacity: 1;
+        border-color: #c90000;
+    }
+    /* Estilizando a barra de rolagem das miniaturas */
+    .thumbnails-container::-webkit-scrollbar { height: 8px; }
+    .thumbnails-container::-webkit-scrollbar-track { background: #111; }
+    .thumbnails-container::-webkit-scrollbar-thumb { background: #c90000; border-radius: 4px; }
+</style>
+
+<div class="row mb-4 mt-3">
+    <div class="col-md-8 mb-3 mb-md-0">
+        <div class="steam-gallery shadow h-100">
+            {% if imagens_carrossel %}
+                <div class="main-image-container">
+                    <img id="mainImage" src="{% static 'img/screenshots/' %}{{ imagens_carrossel.0 }}" alt="Tela do Jogo">
+                </div>
+                
+                <div class="thumbnails-container">
+                    {% for img in imagens_carrossel %}
+                        <img src="{% static 'img/screenshots/' %}{{ img }}" 
+                             class="thumbnail {% if forloop.first %}active{% endif %}" 
+                             onclick="mudarImagem(this, '{% static 'img/screenshots/' %}{{ img }}')">
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert bg-dark text-light border-danger mt-3 text-center shadow-sm">
+                    <p class="mb-0"> Nenhuma imagem encontrada. Coloque suas imagens na pasta <code>static/img/screenshots/</code> </p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-dark text-light border-danger h-100 shadow">
+            <div class="card-body d-flex flex-column">
+                <h4 class="text-danger fw-bold">⚠️ Em Desenvolvimento</h4>
+                <p class="small text-light opacity-75 mt-2">
+                    Clube dos Quase Mortos é um RPG de terror e mistério ambientado em uma antiga escola marcada por acontecimentos inexplicáveis.
+                </p>
+                <p class="small text-light opacity-75">
+                    Conforme avançam na busca pela verdade, quatro jovens descobrem que nem tudo o que habita os corredores pertence ao mundo dos vivos.
+                </p>
+                
+                <hr class="border-danger mt-auto">
+                
+                <p class="fw-bold mb-2">Apoie o Projeto:</p>
+                <p class="small text-light opacity-75">Ao adquirir a pré-venda, você ajuda nossa equipe a transformar essa história em uma experiência completa.</p>
+                
+                <div class="d-grid gap-2 mt-3">
+                    <a href="{% url 'criar_pedido' %}" class="btn btn-terror btn-lg">💀 Adquirir Pré-Venda</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card bg-dark text-light border-danger shadow">
+            <div class="card-header border-danger">
+                <h4 class="titulo-jogo mb-0 fs-4 text-center">SOBRE NÓS</h4>
+            </div>
+            <div class="card-body p-4">
+                <p>
+                    Somos um grupo de estudantes do <strong>Instituto Federal de Educação, Ciência e Tecnologia de Rondônia (IFRO) – Campus Porto Velho Zona Norte</strong>, atualmente cursando o 3º período de Tecnologia em Sistemas para Internet.
+                </p>
+                <p>
+                    O projeto <em>Clube dos Quase Mortos</em> nasceu da nossa paixão por desenvolvimento de software, narrativa interativa e jogos de terror. Como parte do nosso aprendizado e crescimento profissional, estamos desenvolvendo um RPG de terror psicológico que combina investigação, mistério e elementos sobrenaturais em uma experiência envolvente.
+                </p>
+                
+                <h5 class="text-danger mt-4 mb-3 fw-bold">Equipe de Desenvolvimento:</h5>
+                <ul class="list-unstyled mb-0">
+                    <li><span class="text-danger">🎮</span> Vinicius Silva de Oliveira</li>
+                    <li><span class="text-danger">🎮</span> Nicóle Souza de Paula</li>
+                    <li><span class="text-danger">🎮</span> Manoelly Vitória Souza Santos</li>
+                </ul>
+
+                <hr class="border-danger my-4">
+
+                <p class="text-light opacity-75 fst-italic text-center mb-0">
+                    Acompanhe nossa jornada e faça parte do Clube dos Quase Mortos desde o início. 👻🎮
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function mudarImagem(elementoMiniatura, caminhoImagem) {
+        document.getElementById('mainImage').src = caminhoImagem;
+        
+        let miniaturas = document.querySelectorAll('.thumbnail');
+        miniaturas.forEach(function(miniatura) {
+            miniatura.classList.remove('active');
+        });
+        
+        elementoMiniatura.classList.add('active');
+    }
+</script>
+{% endblock %}

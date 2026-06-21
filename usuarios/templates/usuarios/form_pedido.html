@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ acao }} - Clube dos Quase Mortos{% endblock %}
+
+{% block content %}
+<div class="row mt-4 mb-5">
+    <div class="col-md-5 mb-4 mb-md-0">
+        <div class="card bg-dark text-light border-danger h-100 shadow">
+            <div class="card-header border-danger text-center">
+                <h5 class="titulo-jogo mb-0 fs-5">Detalhes do Item</h5>
+            </div>
+            <div class="card-body d-flex flex-column align-items-center text-center justify-content-center p-4">
+                <div class="border border-danger p-3 bg-black rounded mb-3 d-flex align-items-center justify-content-center" style="width: 180px; height: 180px;">
+                    <span id="item-icon" style="font-size: 5rem;">🎮</span>
+                </div>
+                
+                <h4 id="item-title" class="text-danger fw-bold mb-3">Edição Padrão</h4>
+                <p id="item-description" class="small text-light opacity-75 mb-4">
+                    A experiência digital básica. Inclui o acesso completo ao jogo base do Clube dos Quase Mortos quando lançado.
+                </p>
+                
+                <div class="mt-auto w-100 bg-black p-3 rounded border border-danger">
+                    <span class="d-block text-white-50 small">Preço Unitário:</span>
+                    <span id="item-price" class="fs-3 fw-bold text-warning">R$ 50,00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card bg-dark text-light border-danger h-100 shadow">
+            <div class="card-header border-danger text-center">
+                <h3 class="titulo-jogo mb-0 fs-4">{{ acao|upper }}</h3>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" id="form-pedido-macabro">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-danger">Selecione o Produto</label>
+                        {{ form.edicao }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-danger">Quantidade de Almas (Unidades)</label>
+                        {{ form.quantidade }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-danger">Instruções ou Observações Macabras</label>
+                        {{ form.observacoes }}
+                    </div>
+
+                    <div class="mb-3 p-3 bg-black rounded border border-secondary" id="box-endereco" style="display: none;">
+                        <label class="form-label fw-bold text-warning">📍 Endereço de Entrega (Item Físico Detectado)</label>
+                        {{ form.endereco }}
+                        <div class="form-text text-muted small mt-1 text-white-50">
+                            Por favor, insira um endereço válido em Porto Velho ou região para o envio do item físico.
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-black rounded border border-danger mb-4 text-center">
+                        <span class="fw-bold d-block text-danger mb-2">💸 Método Único Aceito</span>
+                        <div class="d-flex align-items-center justify-content-center gap-2">
+                            <span class="fs-4">⚡</span>
+                            <span class="fw-bold tracking-wide">PAGAMENTO EXCLUSIVO VIA PIX</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                    <a href="{% url 'meu_tumulo' %}" class="btn btn-outline-light">Cancelar</a>
+                        <button type="submit" class="btn btn-terror btn-lg">Confirmar e Invocará o Pix</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const selectEdicao = document.getElementById('select-edicao');
+    const boxEndereco = document.getElementById('box-endereco');
+    const inputEndereco = document.getElementById('input-endereco');
+    const itemIcon = document.getElementById('item-icon');
+    const itemTitle = document.getElementById('item-title');
+    const itemDescription = document.getElementById('item-description');
+    const itemPrice = document.getElementById('item-price');
+    const form = document.getElementById('form-pedido-macabro');
+
+    // Dicionário com os dados de cada item
+    const dadosProdutos = {
+        'padrao': { icon: '🎮', title: 'Edição Padrão (Digital)', price: 'R$ 50,00', desc: 'A experiência digital básica. Inclui o acesso completo ao jogo base do Clube dos Quase Mortos quando lançado.', fisico: false },
+        'deluxe': { icon: '📻', title: 'Edição Deluxe (Digital)', price: 'R$ 80,00', desc: 'Acesso antecipado ao jogo base + download da Trilha Sonora oficial digital com faixas imersivas e aterrorizantes.', fisico: false },
+        'colecionador': { icon: '💀', title: 'Edição Quase Morto (Física)', price: 'R$ 150,00', desc: 'Edição física de colecionador. Contém uma caixa customizada, livro com artes do jogo, adesivos de caveiras e uma réplica da chave do zelador.', fisico: true },
+        'poster': { icon: '🖼️', title: 'Poster Exclusivo A3', price: 'R$ 30,00', desc: 'Poster oficial em tamanho A3 com a arte conceitual principal da antiga escola assombrada em papel couchê de alta qualidade.', fisico: true },
+        'caderno': { icon: '📓', title: 'Caderno de Anotações', price: 'R$ 40,00', desc: 'Caderno com capa dura tematizada do jogo, folhas envelhecidas pautadas para você anotar pistas ou os seus piores pesadelos.', fisico: true }
+    };
+
+    function atualizarInterface() {
+        const valorSelecionado = selectEdicao.value;
+        const info = dadosProdutos[valorSelecionado];
+
+        if (info) {
+            itemIcon.innerText = info.icon;
+            itemTitle.innerText = info.title;
+            itemPrice.innerText = info.price;
+            itemDescription.innerText = info.desc;
+
+            // Mostra o campo de endereço se o item selecionado for físico
+            if (info.fisico) {
+                boxEndereco.style.display = 'block';
+            } else {
+                boxEndereco.style.display = 'none';
+                inputEndereco.value = ''; // Limpa se mudar para digital
+            }
+        }
+    }
+
+    selectEdicao.addEventListener('change', atualizarInterface);
+    window.addEventListener('DOMContentLoaded', atualizarInterface);
+
+    // Validação antes do envio
+    form.addEventListener('submit', function(e) {
+        const info = dadosProdutos[selectEdicao.value];
+        if (info && info.fisico && inputEndereco.value.trim() === "") {
+            e.preventDefault();
+            alert("⚠️ Um item físico foi selecionado! Você deve preencher o campo de endereço de entrega para prosseguir.");
+            inputEndereco.focus();
+        }
+    });
+</script>
+{% endblock %}

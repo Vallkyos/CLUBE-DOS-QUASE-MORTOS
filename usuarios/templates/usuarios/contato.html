@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Contato - Clube dos Quase Mortos{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4 mb-5">
+    <div class="col-md-9">
+        <div class="card bg-dark text-light border-danger shadow">
+            <div class="card-header border-danger text-center">
+                <h3 class="titulo-jogo mb-0 mt-2">MENSAGEM DO ALÉM (CONTATO)</h3>
+            </div>
+            <div class="card-body p-4">
+                <p class="text-center text-light opacity-75 mb-5">
+                    Encontrou algum bug assustador? Tem sugestões para o jogo ou quer apenas se comunicar com a equipe de desenvolvimento? Mande um sinal...
+                </p>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4 mb-md-0 border-end border-danger">
+                        <h5 class="text-danger fw-bold mb-3">Envie sua Mensagem</h5>
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label text-danger fw-bold">Seu Nome Terrestre</label>
+                                <input type="text" class="form-control bg-dark text-light border-danger" placeholder="Como devemos te chamar?">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-danger fw-bold">O que você viu?</label>
+                                <textarea class="form-control bg-dark text-light border-danger" rows="4" placeholder="Escreva sua mensagem aqui..."></textarea>
+                            </div>
+                            <div class="d-grid mt-4">
+                                <button type="button" class="btn btn-terror" onclick="alert('Sua mensagem foi enviada para o além... A equipe responderá se sobreviver à noite. 👻')">
+                                    Invocar Desenvolvedores
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="col-md-6 ps-md-4 d-flex flex-column justify-content-center">
+                        <h5 class="text-danger fw-bold mb-3">Nossos Contatos Diretos</h5>
+                        <p class="small text-light opacity-75 mb-4">
+                            Se preferir os métodos tradicionais dos vivos, sinta-se à vontade para nos enviar um e-mail diretamente:
+                        </p>
+
+                        <ul class="list-unstyled">
+                            <li class="mb-3">
+                                <strong class="text-light d-block">🎮 Manoelly Vitória</strong>
+                                <a href="mailto:manoellysantos1504@gmail.com" class="text-warning text-decoration-none small">manoellysantos1504@gmail.com</a>
+                            </li>
+                            <li class="mb-3">
+                                <strong class="text-light d-block">🎮 Nicóle Souza</strong>
+                                <a href="mailto:nick.cordeirop@gmail.com" class="text-warning text-decoration-none small">nick.cordeirop@gmail.com</a>
+                            </li>
+                            <li class="mb-3">
+                                <strong class="text-light d-block">🎮 Vinicius Silva</strong>
+                                <a href="mailto:ovini.s.oliveira@gmail.com" class="text-warning text-decoration-none small">ovini.s.oliveira@gmail.com</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
