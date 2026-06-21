@@ -54,27 +54,13 @@ def home_view(request):
 
 
 @login_required(login_url='login')
-def criar_pedido(request):
-    if request.method == 'POST':
-        form = PedidoForm(request.POST)
-        if form.is_valid():
-            pedido = form.save(commit=False)
-            pedido.usuario = request.user 
-            pedido.save()
-            return redirect('meu_tumulo')
-    else:
-        form = PedidoForm()
-    return render(request, 'usuarios/form_pedido.html', {'form': form, 'acao': 'Novo Pedido Macabro'})
-
-
-@login_required(login_url='login')
 def editar_pedido(request, id):
     pedido = get_object_or_404(Pedido, id=id, usuario=request.user)
     if request.method == 'POST':
         form = PedidoForm(request.POST, instance=pedido)
         if form.is_valid():
             form.save()
-            return redirect('meu_tumulo')
+            return redirect('pagamento_pix', id=pedido.id)
     else:
         form = PedidoForm(instance=pedido)
     return render(request, 'usuarios/form_pedido.html', {'form': form, 'acao': 'Editar Pedido'})

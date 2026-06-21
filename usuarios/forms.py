@@ -16,7 +16,8 @@ class PedidoForm(forms.ModelForm):
 class CadastroForm(UserCreationForm):
     class Meta:
         model = User
-        fields = ['username'] 
+        fields = ['username']
+        labels = {'username': 'E-mail'} 
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -26,6 +27,8 @@ class CadastroForm(UserCreationForm):
 class LoginForm(AuthenticationForm):
     def __init__(self, request=None, *args, **kwargs):
         super().__init__(request, *args, **kwargs)
+        
+        self.fields['username'].label = "E-mail"
         # Pinta os campos de usuário e senha de preto com borda vermelha
         for field_name, field in self.fields.items():
             field.widget.attrs['class'] = 'form-control bg-dark text-light border-danger'
